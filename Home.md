@@ -1,0 +1,26 @@
+`mvreprobit` is an R package for estimating multivariate random-effect probit models. 
+
+The `mvreprobit` R package contains code associated with the article
+
+> Steele, F., Zhang, S., Grundy, E., and Burchardt, T. (2022). Longitudinal analysis of exchanges of support between parents and children in the UK.
+
+## Why `mvreprobit`?
+- Fast speed. Due to the existence of many latent variables, `mvreprobit` is much quicker than commonly implemented numerical integration methods. 
+- A general algorithm which can handle a group of models.
+- written concisely in pure R.  
+
+
+## Install the `mvreprobit` package from GitHub
+```
+## install required packages
+required_packages <- c("remotes", "truncnorm", "mvtnorm", "MCMCpack", "matrixcalc")
+new_packages <- required_packages[!(required_packages %in% installed.packages()[,"Package"])]
+if(length(new_packages)) install.packages(new_packages)
+
+remotes::install_github("slzhang-fd/mvreprobit")
+```
+
+## Usage 
+Check two examples in 
+- [Four-variate-One-factor-probit-model](https://github.com/slzhang-fd/hmstem/wiki/1.-Two-factor-hierarchical-model)
+- [Four-variate-Three-factor-probit-model](https://github.com/slzhang-fd/hmstem/wiki/2.-Three-factor-hierarchical-model)
