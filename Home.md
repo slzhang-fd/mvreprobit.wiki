@@ -5,9 +5,9 @@ The `mvreprobit` R package contains code associated with the article
 > Steele, F., Zhang, S., Grundy, E., and Burchardt, T. (2022). Longitudinal analysis of exchanges of support between parents and children in the UK.
 
 ## Why `mvreprobit`?
-- Fast speed. Due to the existence of many latent variables, `mvreprobit` is much quicker than commonly implemented numerical integration methods. 
-- A general algorithm which can handle a group of models.
-- written concisely in pure R.  
+- Efficient. Tailored code to handle random effects sampling and sampling of correlation matrix parameters. 
+- A general algorithm which can handle a group of random effect probit models and can be extended easily.
+- Concise code with pure R.  
 
 
 ## Install the `mvreprobit` package from GitHub
