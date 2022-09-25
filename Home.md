@@ -22,5 +22,5 @@ remotes::install_github("slzhang-fd/mvreprobit")
 
 ## Usage 
 Check two examples in 
-- [Four-variate-one-re-probit-model](https://github.com/slzhang-fd/mvreprobit/wiki/1.-Four-processes-one-random-effects-probit-model)
+- [Four-variate-one-re-probit-model](https://github.com/slzhang-fd/mvreprobit/wiki/1.-Four-processes-one-random-effect-probit-model)
 - [Four-variate-three-re-probit-model](https://github.com/slzhang-fd/mvreprobit/wiki/2.-Four-processes-three-random-effects-probit-model)
