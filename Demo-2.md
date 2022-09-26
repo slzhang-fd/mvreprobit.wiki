@@ -8,7 +8,7 @@ $$
 \boldsymbol y_{tij}^* = \mathbf B \boldsymbol x_{tij} + \boldsymbol u_{ij} + \boldsymbol v_j + \boldsymbol w_{tj} + \boldsymbol e_{tij},
 $$
 
-where underlying response variables $\boldsymbol y_{tij}^* = (y_{1tij}^* , \ldots , y_{Jtij}^*)^\top $, $\mathbf B = (\boldsymbol \beta_1,\ldots,\boldsymbol \beta_J)^\top$ are coefficient parameters. $\boldsymbol u_i\sim N(0,\Sigma_u)$ is a J-dimensional vector of individual random effects, $\boldsymbol e_{ti}\sim N(0,\Sigma_e)$ is a J-dimensional vector of time-varying error term. For identification, the diagonal elements of $\Sigma_e$ are set to one.
+where underlying response variables $\boldsymbol y_{tij}^* = (y_{1tij}^* , \ldots , y_{Jtij}^*)^\top $, $\mathbf B = (\boldsymbol \beta_1,\ldots,\boldsymbol \beta_J)^\top$ are coefficient parameters. $\boldsymbol u_{ij}\sim N(0,\Sigma_u)$ is a vector of level 2 (individual) random effects, $\boldsymbol v_j\sim N(0,\Sigma_v)$ is a vector of level 3 (couple) random effects, $\boldsymbol w_{jt}\sim N(0, \Sigma_w)$ is a vector of time-varying couple-level random effects, and $\boldsymbol e_{ti}\sim N(0,\Sigma_e)$ is a vector of time-varying error term with the diagonal elements of $\Sigma_e$ are set to one for identification. All random effect vectors are $J$ dimensional.
 
 The model above is the same as the model (2) in the paper 
 > Steele, F., Zhang, S., Grundy, E., and Burchardt, T. (2022). Longitudinal analysis of exchanges of support between parents and children in the UK.
