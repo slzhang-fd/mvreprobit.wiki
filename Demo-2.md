@@ -1,14 +1,14 @@
-## Demo 2
+## Four-process 3-level (3 random effects) probit model, with additional time-varying  level 3 random effect
 
-In this simulation, we fit a four-variate, three random effects (including 3 multilevel group random effects) multilevel random intercept probit model. The `mvreprobit_3re_Gibbs()` function in `mvreprobit` package is used.
+In this simulation, we fit a four-variate, three-level model, which is an extension of the standard 3-level hierarchical model to include a time-varying level 3 random effect, giving 3 random effects in total. The `mvreprobit_3re_Gibbs()` function in `mvreprobit` package is used.
 
-Simular to demo 1, we specify an extended multivariate random effects probit model. That is
+Similar to demo 1, we specify an extended multivariate random effects probit model. That is
 
 $$
 \boldsymbol y_{tij}^* = \mathbf B \boldsymbol x_{tij} + \boldsymbol u_{ij} + \boldsymbol v_j + \boldsymbol w_{tj} + \boldsymbol e_{tij},
 $$
 
-where underlying response variables $\boldsymbol y_{tij}^* = (y_{1tij}^* , \ldots , y_{Jtij}^*)^\top $, $\mathbf B = (\beta_1,\ldots,\beta_J)^\top$ are coefficient parameters.
+where underlying response variables $\boldsymbol y_{tij}^* = (y_{1tij}^* , \ldots , y_{Jtij}^*)^\top $, $\mathbf B = (\boldsymbol \beta_1,\ldots,\boldsymbol \beta_J)^\top$ are coefficient parameters. $\boldsymbol u_i\sim N(0,\Sigma_u)$ is a J-dimensional vector of individual random effects, $\boldsymbol e_{ti}\sim N(0,\Sigma_e)$ is a J-dimensional vector of time-varying error term. For identification, the diagonal elements of $\Sigma_e$ are set to one.
 
 The model above is the same as the model (2) in the paper 
 > Steele, F., Zhang, S., Grundy, E., and Burchardt, T. (2022). Longitudinal analysis of exchanges of support between parents and children in the UK.
@@ -24,41 +24,51 @@ library(mvtnorm)
 library(mvreprobit)
 
 rm(list = ls())
-# 4 variates
+# 4 response variables
 K <- 4
-# group number
-J <- 10000
-# 3 individuals in each group
-N <- 30000
-# 3 time points for each individual
-NN <- 90000
-# p: number of coefficients
-p <- 2
+# J: Number of level 3 units (couples)
+J <- 500
+# N: Number of level 2 units (individuals)
+# 2 per level 3 unit (individuals per couple)
+N <- 1000
+# NN: Number of observations
+# 4 time points for each individual
+NN <- 4000
+# p: number of explanatory variables (including constant)
+p <- 5
 
 ## set true parameters
 set.seed(123)
 coeffs <- matrix(rnorm(K*p),p,K)
 x_covs <- cbind(rep(1,NN),matrix(rnorm(NN*(p-1)),NN,(p-1)))
 
+# Residual covariance matrix
 Sigma_e <- matrix(0.1, K, K)
 diag(Sigma_e) <- 1
 B_e <- t(chol(Sigma_e))
 
+# Level 2 random effects covariance matrix
 Sigma_u <- matrix(0.2, K,K)
 diag(Sigma_u) <- runif(K, 1,2)
 B_u <- t(chol(Sigma_u))
 
+# Level 3 random effects covariance matrix
 Sigma_v <- matrix(0.15, K,K)
 diag(Sigma_v) <- runif(K, 1,2)
 B_v <- t(chol(Sigma_v))
 
+# Time-varying level 3 random effects covariance matrix
 Sigma_w <- matrix(0.15, K, K)
 diag(Sigma_w) <- runif(K, 1,2)
 B_w <- t(chol(Sigma_w))
 
-j_ind <- rep(1:J, each=9)
-i_ind <- rep(1:N, each=3)
-t_ind <- rep(1:3, N)
+# Level 3 identifier (couple)
+j_ind <- rep(1:J, each=8)
+# Level 2 identifier (individual)
+i_ind <- rep(1:N, each=4)
+# Level 1 identifier (time)
+t_ind <- rep(1:4, N)
+# time-varying level 3 identifier (j X t)
 jt_ind <- as.numeric(as.factor(paste(j_ind,t_ind)))
 
 ## generate random variables
@@ -70,18 +80,23 @@ Y_star <- x_covs %*% coeffs +
   rmvnorm(NN, sigma = Sigma_e)
 Y <- 1 * (Y_star>0)
 
-## Fit the 4-process 3-retor probit model
-## It takes about 20min for this simulation
+## Fit the 4-process 3 random effect probit model
+## Run for 5,000 iterations (including burn-in)
 res_3re_4process <-
   mvreprobit_3re_Gibbs(Y, x_covs, j_ind=j_ind, i_ind=i_ind, jt_ind = jt_ind,
-                           max_steps = 5000, cor_step_size = 0.04)
+                       max_steps = 5000, cor_step_size = 0.06)
 
 #####################################################
 ## Plot Gibbs posterior samples credible interval
 ## versus simulation true
 res_compare_plot(res_3re_4process$coeffs_all, coeffs, burn_in = 1000)
 
-## extract posterior means and credible intervals for parameters
+## Obtain estimated posterior means and credible intervals
+## (based on sample size of 4,000 as burn-in is 1,000)
+## Compare each with true values used in simulation
+## (in coeffs, Sigma_e, Sigma_u, Sigma_v, and Sigma_w)
+##
+## SDs and 95% credible intervals are also stored in res_summary_3re
 res_summary_3re <- res_summary_3re_Gibbs(res_3re_4process, x_covs, burnin = 1000)
 
 round(coeffs, 3)
