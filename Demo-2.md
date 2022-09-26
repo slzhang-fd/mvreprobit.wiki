@@ -15,7 +15,7 @@ The model above is the same as the model (2) in the paper
 
 ```
 #####################################################
-## 2. Four-variate, 3-retor (3 multilevel group
+## 2. Four-variate, 3-level (3 multilevel group
 ##    random effects) multilevel random intercept model
 ##
 ## Simulate data from the model
