@@ -1,8 +1,8 @@
 ## Four-process 3-level (3 random effects) probit model, with additional time-varying  level 3 random effect
 
-In this simulation, we fit a four-variate, three-level model, which is an extension of the standard 3-level hierarchical model to include a time-varying level 3 random effect, giving 3 random effects in total. The `mvreprobit_3re_Gibbs()` function in `mvreprobit` package is used.
+In this simulation, we fit a four-variate, three-level model, which is an extension of the standard 3-level hierarchical model to include a time-varying level 3 random effect, giving three random effects in total. The `mvreprobit_3re_Gibbs()` function in `mvreprobit` package is used.
 
-Similar to demo 1, we specify an extended multivariate random effects probit model. That is
+Similar to demo 1, we index the multivariate responses by $r$, time points by $t$, individuals (level 2 units) by $i$, and couples (level 3 units) by $j$. We specify an extended multivariate three random effects probit model as follows
 
 $$
 \boldsymbol y_{tij}^* = \mathbf B \boldsymbol x_{tij} + \boldsymbol u_{ij} + \boldsymbol v_j + \boldsymbol w_{tj} + \boldsymbol e_{tij},
