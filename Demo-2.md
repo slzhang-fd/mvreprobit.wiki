@@ -81,10 +81,10 @@ Y_star <- x_covs %*% coeffs +
 Y <- 1 * (Y_star>0)
 
 ## Fit the 4-process 3 random effect probit model
-## Run for 5,000 iterations (including burn-in)
+## Run for 10,000 iterations (including burn-in)
 res_3re_4process <-
   mvreprobit_3re_Gibbs(Y, x_covs, j_ind=j_ind, i_ind=i_ind, jt_ind = jt_ind,
-                       max_steps = 5000, cor_step_size = 0.06)
+                       max_steps = 10000, cor_step_size = 0.06)
 
 #####################################################
 ## Plot Gibbs posterior samples credible interval
@@ -93,7 +93,7 @@ res_compare_plot(res_3re_4process$coeffs_all, coeffs, burn_in = 1000)
 
 ## Obtain estimated posterior means and credible intervals
 ## (based on sample size of 4,000 as burn-in is 1,000)
-## Compare each with true values used in simulation
+## Compare each with true values used in the simulation
 ## (in coeffs, Sigma_e, Sigma_u, Sigma_v, and Sigma_w)
 ##
 ## SDs and 95% credible intervals are also stored in res_summary_3re
@@ -115,21 +115,27 @@ round(Sigma_w, 3)
 round(res_summary_3re$Sigma_w, 3)
 ```
 ### Results after 5,000 iterations of Gibbs sampling (first 1,000 as burnin)
-Time spent: 19 min 41 sec
+Time spent: 1 min 22 secs
 ```
 ## Posterior means are used as estimated values.
 
 coefficients:
 True:
-      [,1]  [,2]  [,3]   [,4]
-[1,] -0.56 1.559 0.129  0.461
-[2,] -0.23 0.071 1.715 -1.265
+       [,1]   [,2]   [,3]   [,4]
+[1,] -0.560  1.715  1.224  1.787
+[2,] -0.230  0.461  0.360  0.498
+[3,]  1.559 -1.265  0.401 -1.967
+[4,]  0.071 -0.687  0.111  0.701
+[5,]  0.129 -0.446 -0.556 -0.473
 Estimated:
-      [,1]  [,2]   [,3]   [,4]
-[1,] -0.551 1.536  0.124  0.478
-[2,] -0.238 0.065  1.735 -1.282
+         Y1     Y2     Y3     Y4
+[1,] -0.552  1.384  1.206  1.556
+[2,] -0.225  0.396  0.470  0.503
+[3,]  1.340 -1.061  0.456 -1.672
+[4,]  0.013 -0.535  0.121  0.664
+[5,]  0.115 -0.372 -0.677 -0.435
 
-Sigma.e (covariance matrix for e_ti, diagnals are set to one for identifiability)
+Sigma.e (covariance matrix for e_ti, diagonals are set to one for identifiability)
 True:
      [,1] [,2] [,3] [,4]
 [1,]  1.0  0.1  0.1  0.1
@@ -137,56 +143,59 @@ True:
 [3,]  0.1  0.1  1.0  0.1
 [4,]  0.1  0.1  0.1  1.0
 Estimated:
-      [,1]  [,2]  [,3]  [,4]
-[1,] 1.000 0.110 0.116 0.094
-[2,] 0.110 1.000 0.108 0.027
-[3,] 0.116 0.108 1.000 0.089
-[4,] 0.094 0.027 0.089 1.000
+      Y1    Y2    Y3    Y4
+Y1 1.000 0.330 0.073 0.089
+Y2 0.330 1.000 0.002 0.080
+Y3 0.073 0.002 1.000 0.319
+Y4 0.089 0.080 0.319 1.000
 
 Sigma.u (covariance matrix for u_ij, individual-specific random effect)
 True:
-      [,1]  [,2] [,3]  [,4]
-[1,] 1.898 0.200  0.2 0.200
-[2,] 0.200 1.442  0.2 0.200
-[3,] 0.200 0.200  1.1 0.200
-[4,] 0.200 0.200  0.2 1.673
-Estimated:
       [,1]  [,2]  [,3]  [,4]
-[1,] 1.896 0.182 0.206 0.193
-[2,] 0.182 1.401 0.202 0.201
-[3,] 0.206 0.202 1.142 0.203
-[4,] 0.193 0.201 0.203 1.712
+[1,] 1.717 0.200 0.200 0.200
+[2,] 0.200 1.239 0.200 0.200
+[3,] 0.200 0.200 1.173 0.200
+[4,] 0.200 0.200 0.200 1.784
+Estimated:
+      Y1     Y2     Y3    Y4
+Y1 1.194  0.079  0.226 0.190
+Y2 0.079  0.838 -0.095 0.021
+Y3 0.226 -0.095  1.494 0.151
+Y4 0.190  0.021  0.151 1.246
 
 Sigma.v (covariance matrix for v_j, time-invariant couple-level random effect)
 True:
-      [,1]  [,2] [,3]  [,4]
-[1,] 1.838 0.150 0.15 0.150
-[2,] 0.150 1.609 0.15 0.150
-[3,] 0.150 0.150 1.86 0.150
-[4,] 0.150 0.150 0.15 1.165
-Estimated:
       [,1]  [,2]  [,3]  [,4]
-[1,] 1.786 0.195 0.052 0.135
-[2,] 0.195 1.589 0.140 0.182
-[3,] 0.052 0.140 1.861 0.145
-[4,] 0.135 0.182 0.145 1.153
+[1,] 1.834 0.150 0.150 0.150
+[2,] 0.150 1.678 0.150 0.150
+[3,] 0.150 0.150 1.705 0.150
+[4,] 0.150 0.150 0.150 1.099
+Estimated:
+      Y1    Y2    Y3    Y4
+Y1 1.526 0.003 0.137 0.252
+Y2 0.003 1.327 0.376 0.166
+Y3 0.137 0.376 1.844 0.394
+Y4 0.252 0.166 0.394 1.007
 
 Sigma.w (covariance matrix for w_jt, time-varying couple-level random effect)
 True:
-      [,1] [,2]  [,3]  [,4]
-[1,] 1.121 0.15 0.150 0.150
-[2,] 0.150 1.26 0.150 0.150
-[3,] 0.150 0.15 1.042 0.150
-[4,] 0.150 0.15 0.150 1.565
+     [,1] [,2] [,3]  [,4]
+[1,] 1.04 0.15 0.15 0.150
+[2,] 0.15 1.20 0.15 0.150
+[3,] 0.15 0.15 1.05 0.150
+[4,] 0.15 0.15 0.15 1.028
 Estimated:
-      [,1]  [,2]  [,3]  [,4]
-[1,] 1.137 0.125 0.161 0.140
-[2,] 0.125 1.162 0.169 0.150
-[3,] 0.161 0.169 1.064 0.199
-[4,] 0.140 0.150 0.199 1.639
+      Y1    Y2    Y3    Y4
+Y1 0.498 0.018 0.008 0.325
+Y2 0.018 0.711 0.263 0.086
+Y3 0.008 0.263 1.308 0.027
+Y4 0.325 0.086 0.027 0.654
 ```
 
 ### Plot Gibbs posterior samples credible intervals against simulation true values
 coefficients
 
-<img width="400" alt="Screen Shot 2022-09-23 at 23 22 21" src="https://user-images.githubusercontent.com/45758525/191996167-7b1a184d-dba4-40a2-8bd1-3459109ef3bf.png">
+<img width="500" alt="Screen Shot 2022-09-27 at 19 56 09" src="https://user-images.githubusercontent.com/45758525/192519025-cd3c51f1-8367-4b23-badc-ef486eff9388.png">
+
+
+
