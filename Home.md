@@ -1,4 +1,4 @@
-`mvreprobit` is an R package for estimating multivariate random-effect probit models. 
+`mvreprobit` is an R package for estimating multivariate random-effect probit models using efficient Gibbs sampling procedures. 
 
 The `mvreprobit` R package contains code associated with the article
 
@@ -6,7 +6,7 @@ The `mvreprobit` R package contains code associated with the article
 
 ## Why `mvreprobit`?
 - Efficient. Tailored code to handle random effects sampling and sampling of correlation matrix parameters. 
-- A general algorithm which can handle a group of random effect probit models and can be extended easily.
+- A general algorithm which can handle a range of random effect probit models and can be extended easily.
 - Concise code with pure R.  
 
 
