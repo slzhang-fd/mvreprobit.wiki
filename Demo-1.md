@@ -1,5 +1,5 @@
 ## Four-process 2-level (1 random effect) probit model
-In this simulation, we fit a four-variate, two-level (1 group random effect) probit model to simulated data using the `mvreprobit_1re_Gibbs()` function in `mvreprobit` package.
+In this simulation, we fit a four-variate, two-level (1 group random effect) probit model to simulated data using the `mvreprobit_1re_Gibbs()` function in the `mvreprobit` package.
 
 We index the multivariate responses by $r$, time points by $t$ and individuals (level 2 units) by $i$. For each binary response $y_{rti}$, there exists an underlying continuous variable $y_{rti}^*$ such that
 
@@ -20,7 +20,7 @@ The model above is the same as the model (1) in the paper
 
 ```
 ###################################################
-## Install `mvreprobit` R package and its dependant
+## Install the `mvreprobit` R package and its dependant
 ## when running for the first time
 
 required_packages <- c("remotes", "truncnorm", "mvtnorm", "MCMCpack", "matrixcalc")
@@ -145,7 +145,7 @@ Estimated
 [3,] 0.23 0.24 1.00 0.19
 [4,] 0.19 0.11 0.19 1.00
 
-Sigma.u (covariance matrix for u_ij, individual level random effect)
+Sigma.u (covariance matrix for u_ij, individual-level random effect)
 True:
      [,1] [,2] [,3] [,4]
 [1,] 1.72 0.30 0.30 0.30
