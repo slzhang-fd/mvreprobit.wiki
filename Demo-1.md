@@ -82,6 +82,11 @@ Y <- 1 * (Y_star>0)
 
 ## Fit 4-process 1 random effect model
 ## Run for 5,000 iterations (including burn-in)
+##
+## Note: for running K-process model (K>1), the MH step
+## size cor_step_size needs to be specified.
+## Please choose a large step size and adjust the rejection rate
+## output between 0.7~0.9 when running the program (output every 100 steps)
 res_1re_4process <-
   mvreprobit_1re_Gibbs(Y, x_covs=x_covs, i_ind=i_ind,
                        max_steps = 5000, cor_step_size = 0.06)
